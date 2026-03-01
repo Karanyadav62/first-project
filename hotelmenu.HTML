@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KKK Restaurant Billing</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:linear-gradient(135deg,#000428,#004e92); padding:40px;">
+
+<div style="
+    max-width:650px;
+    margin:auto;
+    background:rgba(255, 255, 255, 0.15);
+    padding:25px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    color:rgb(251, 255, 14);
+    box-shadow:0 0 25px rgba(243, 240, 240, 0.2);
+">
+
+    <h2 style="text-align:center; font-size:32px; margin-top:0; text-shadow:2px 2px 8px #000;">
+        🍽️ KKK RESTAURANT
+    </h2>
+
+    <hr style="border:1px solid rgba(255,255,255,0.3);">
+
+    <h3 style="margin-top:10px;">📋 Menu</h3>
+
+    <!-- Pizza with image side-by-side -->
+    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; background:rgba(255,255,255,0.2); padding:10px; border-radius:10px;">
+        <img src="pizza.jpg" 
+             style="width:80px; height:80px; border-radius:10px; object-fit:cover;">
+        <p style="font-size:18px; margin:0;"> Pizza - Rs 50</p>
+    
+    </div>
+    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; background:rgba(255,255,255,0.2); padding:10px; border-radius:10px;">
+        <img src="pasta.jpg" 
+             style="width:80px; height:80px; border-radius:10px; object-fit:cover;">
+        <p style="font-size:18px; margin:0;">pasta - Rs 95</p>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; background:rgba(255,255,255,0.2); padding:10px; border-radius:10px;">
+        <img src="Burger.jpg" 
+             style="width:80px; height:80px; border-radius:10px; object-fit:cover;">
+        <p style="font-size:18px; margin:0;">Burger - Rs 60</p>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; background:rgba(255,255,255,0.2); padding:10px; border-radius:10px;">
+        <img src="coffee.jpg" 
+             style="width:80px; height:80px; border-radius:10px; object-fit:cover;">
+        <p style="font-size:18px; margin:0;">coffee - Rs 50</p>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; background:rgba(255,255,255,0.2); padding:10px; border-radius:10px;">
+        <img src="veg roll.jpg" 
+             style="width:80px; height:80px; border-radius:10px; object-fit:cover;">
+        <p style="font-size:18px; margin:0;">veg roll - Rs 50</p>
+    </div>
+
+    
+    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; background:rgba(255,255,255,0.2); padding:10px; border-radius:10px;">
+        <img src="salad.jpg" 
+             style="width:80px; height:80px; border-radius:10px; object-fit:cover;">
+        <p style="font-size:18px; margin:0;">salad - Rs 30</p>
+    </div>
+    <p style="line-height:1.8; margin-top:8px; font-size:17px;">
+       
+        
+    </p>
+
+    <label>Select First Item:</label>
+    <select id="item1" style="
+        width:100%; padding:12px; margin-top:8px; border-radius:8px; border:none;
+        background:white; color:black; font-size:16px;">
+        <option value="">-- Select --</option>
+        <option value="pizza">Pizza - 50/option>
+        <option value="pasta">Pasta - 95</option>
+        <option value="burger">Burger - 60</option>
+        <option value="coffee">Coffee - 50</option>
+        <option value="salad">Salad - 30</option>
+        <option value="vegroll">Veg Roll - 50</option>
+    </select>
+
+    <label style="margin-top:20px; display:block;">Select Second Item :</label>
+    <select id="item2" style="
+        width:100%; padding:12px; margin-top:8px; border-radius:8px; border:none;
+        background:white; color:black; font-size:16px;">
+        <option value="">-- Select --</option>
+        <option value="pizza">Pizza - 50</option>
+        <option value="pasta">Pasta - 95</option>
+        <option value="burger">Burger - 60</option>
+        <option value="coffee">Coffee - 50</option>
+        <option value="salad">Salad - 30</option>
+        <option value="vegroll">Veg Roll - 50</option>
+    </select>  
+
+   
+    <button onclick="generateBill()" 
+        style="
+            width:100%; padding:14px; margin-top:20px; border-radius:10px;
+            background:#e5e2dc; border:none; color:black; font-size:18px;
+            cursor:pointer; font-weight:bold; transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)';"
+        onmouseout="this.style.transform='scale(1)';"
+    >
+        Generate Bill
+    </button>
+
+    <div id="bill" style="
+        display:none; margin-top:25px; padding:18px; border-radius:10px;
+        background:rgba(255,255,255,0.2);
+        border-left:6px solid #06d6a0;
+    "></div>
+
+    <div id="paymentSection" style="display:none; margin-top:25px;">
+        <h3>Select Payment Method:</h3>
+
+        <select id="paymentMethod" onchange="showPayment()" style="
+            width:100%; padding:12px; margin-top:8px; border-radius:8px; border:none;
+            background:white; color:black; font-size:16px;">
+            <option value="">-- Select Payment Method --</option>
+            <option value="online">Online (UPI)</option>
+            <option value="cod">Cash on Delivery (COD)</option>
+        </select>
+
+        <div id="qr" style="display:none; margin-top:25px; text-align:center;">
+            <h3>Scan & Pay</h3>
+            <img src="qr.jpg" style="width:220px; border-radius:10px;">
+            <p style="margin-top:10px;">UPI ID: <b>kartik904586-1@okaxis</b></p>
+        </div>
+
+        <div id="cashMsg" style="
+            display:none; margin-top:25px; padding:18px; background:rgba(0,0,0,0.3);
+            border-left:6px solid #ffd60a; border-radius:10px;
+        ">
+            <h3>Cash On Delivery</h3>
+            <p>You can pay when your order is delivered.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const menu = {
+        pizza: 50,
+        pasta: 95,
+        burger: 60,
+        coffee: 50,
+        salad: 30,
+        vegroll: 50,
+    };
+
+    function generateBill() {
+        let i1 = document.getElementById("item1").value;
+        let i2 = document.getElementById("item2").value;
+
+        let total = 0;
+        let text = "<h3>Bill Details</h3>";
+
+        if (i1) {
+            total += menu[i1];
+            text += "Item 1: " + i1 + " - Rs " + menu[i1] + "<br>";
+        }
+
+        if (i2) {
+            total += menu[i2];
+            text += "Item 2: " + i2 + " - Rs " + menu[i2] + "<br>";
+        }
+
+        text += "<br><b>Total Amount: Rs " + total + "</b>";
+
+        document.getElementById("bill").innerHTML = text;
+        document.getElementById("bill").style.display = "block";
+        document.getElementById("paymentSection").style.display = "block";
+    }
+
+    function showPayment() {
+        let method = document.getElementById("paymentMethod").value;
+
+        if (method === "online") {
+            document.getElementById("qr").style.display = "block";
+            document.getElementById("cashMsg").style.display = "none";
+        }
+        else if (method === "cod") {
+            document.getElementById("qr").style.display = "none";
+            document.getElementById("cashMsg").style.display = "block";
+        }
+        else {
+            document.getElementById("qr").style.display = "none";
+            document.getElementById("cashMsg").style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
